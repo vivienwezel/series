@@ -39,7 +39,7 @@ button {
   border: none;
   position: relative;
   overflow: hidden;
-  border-radius: 0.4em;
+  border-radius: var(--border-radius);
   cursor: pointer;
   background-color: var(--beige);
 }
@@ -50,7 +50,7 @@ button {
   height: 100%;
   left: 0;
   top: 0;
-  border-radius: 0.4em;
+  border-radius: var(--border-radius);
   margin-top: -0.25em;
   background-image: linear-gradient(
       rgba(0, 0, 0, 0),
@@ -100,7 +100,7 @@ button:focus-visible {
   height: 100%;
   left: 0;
   top: 0;
-  border-radius: 0.4em;
+  border-radius: var(--border-radius);
   margin-top: -0.25em;
   background-image: linear-gradient(
       rgba(0, 0, 0, 0),

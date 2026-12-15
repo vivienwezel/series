@@ -20,7 +20,7 @@ import TMDBAuthButton from '~/vue components/buttons/TMDBAuthButton.vue';
   max-width: 75rem;
   margin: 1rem auto;
   background-color: var(--grey);
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
 
   &__header {
     font-size: 1.5rem;

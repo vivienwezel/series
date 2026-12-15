@@ -39,7 +39,8 @@ import Icon from '~/vue components/icons/Icon.vue';
 import {useSidepanel} from "~/composables/useSidepanel.js";
 
 const {isOpen} = useSidepanel();
-const navRef = ref(null);
+
+// const navRef = ref(null);
 
 function openSidepanel() {
   isOpen.value = true;
@@ -48,6 +49,20 @@ function openSidepanel() {
 function closeSidepanel() {
   isOpen.value = false;
 }
+
+// function clickOutside(e) {
+//   if (navRef.value && !navRef.value.contains(e.target)) {
+//     closeSidepanel();
+//   }
+// }
+
+// onMounted(() => {
+//   document.addEventListener('click', clickOutside);
+// })
+//
+// onUnmounted(() => {
+//   document.removeEventListener('click', clickOutside);
+// })
 
 </script>
 
@@ -118,6 +133,13 @@ nav {
 
   .icon-wrapper :deep(svg) {
     fill: var(--text-secondary);
+
+    &:hover {
+      cursor: pointer;
+      position: relative;
+      animation: linkTextAnimation 3s ease;
+      animation-timing-function: ease-in-out;
+    }
   }
 
   &__link {
@@ -130,14 +152,15 @@ nav {
 
     &:hover {
       cursor: pointer;
-      background-color: var(--dark-grey);
-      border-radius: 0.1875rem;
+      position: relative;
+      border-radius: var(--border-radius);
+      font-weight: bold;
     }
 
     &:active {
       cursor: pointer;
       background-color: var(--dark-grey);
-      border-radius: 0.1875rem;
+      border-radius: var(--border-radius);
     }
   }
 

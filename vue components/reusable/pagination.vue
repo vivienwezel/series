@@ -7,7 +7,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import {computed} from 'vue';
 
 const props = defineProps({
   currentPage: {
@@ -42,19 +42,17 @@ const totalPages = computed(() => Math.ceil(props.totalResults / 20));
     width: fit-content;
     padding: 0.5rem 1rem;
     cursor: pointer;
-    background-color: var(--surface);
+    background-color: var(--button-secondary);
     color: var(--text-primary);
     border: 1px solid var(--border-moderate);
-    border-radius: 0.375rem;
+    border-radius: var(--border-radius);
     font-size: 0.8125rem;
     font-weight: 500;
-    transition:
-      background-color var(--transition-fast),
-      border-color var(--transition-fast);
+    transition: background-color var(--transition-fast),
+    border-color var(--transition-fast);
 
     &:hover:not(:disabled) {
-      background-color: var(--surface-hover);
-      border-color: var(--accent);
+      background-color: var(--button-secondary-hover);
     }
 
     &:focus-visible {

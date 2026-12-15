@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import {ref} from 'vue';
-import Loading from "~/vue components/loading.vue";
 import Modal from "~/vue components/reusable/modal.vue";
 import Pagination from "~/vue components/reusable/pagination.vue";
+import Loading from "~/vue components/loading.vue";
 
 interface Props {
   imageUrl: string;
@@ -111,23 +111,13 @@ function setCloseButtonRef(el: any, cardId: number) {
       />
     </div>
 
-
-    <section v-if="activeListType === 'completed' && (completedTotalRuntime && completedTotalRuntime > 0)"
-             id="total-runtime"
-             aria-labelledby="total-runtime-heading"
-             class="card-tile__summary"
-             role="region"
-             tabindex="0">
-      <h2 id="total-runtime-heading" class="card-tile__summary-heading">Total Runtime:</h2>
-      <p aria-live="polite">{{ formatRuntime(completedTotalRuntime) }} ({{ activeData?.total_results }} completed
-        shows)</p>
-    </section>
-    <div v-else-if="isLoading" class="series-tile__loading-container">
-      <Loading/>
-    </div>
     <div id="content-start" tabindex="-1"></div>
+
     <div class="card-tile__container">
-      <div v-if="activeData" class="card-tile__wrapper">
+      <div v-if="isLoading" class="series-tile__loading-container">
+        <Loading/>
+      </div>
+      <div v-else-if="activeData" class="card-tile__wrapper">
         <div v-for="result in activeData.results" :key="result.id"
              :class="{'card--flipped': flippedCards.has(result.id)}"
              class="card">
@@ -238,7 +228,7 @@ function setCloseButtonRef(el: any, cardId: number) {
     padding: 1rem 1.5rem;
     background-color: var(--beige);
     color: var(--text-secondary);
-    border-radius: 0.5rem;
+    border-radius: var(--border-radius);
     font-size: 1.1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     margin-bottom: 0.5rem;
@@ -279,7 +269,7 @@ function setCloseButtonRef(el: any, cardId: number) {
       height: 100%;
       transition: transform .6s ease;
       transform-style: preserve-3d;
-      border-radius: .4rem;
+      border-radius: var(--border-radius);
     }
 
     &__face {
@@ -288,7 +278,7 @@ function setCloseButtonRef(el: any, cardId: number) {
       width: 100%;
       height: 100%;
       backface-visibility: hidden;
-      border-radius: .4rem;
+      border-radius: var(--border-radius);
     }
 
     &__face--back {
@@ -317,10 +307,10 @@ function setCloseButtonRef(el: any, cardId: number) {
   .front-card {
     width: 100%;
     height: 100%;
-    border-radius: .4rem;
+    border-radius: var(--border-radius);
 
     img {
-      border-radius: .4rem;
+      border-radius: var(--border-radius);
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -330,7 +320,7 @@ function setCloseButtonRef(el: any, cardId: number) {
   .back-card {
     display: flex;
     flex-direction: column;
-    border-radius: .4rem;
+    border-radius: var(--border-radius);
     background: var(--tile-background);
     width: 100%;
     height: 100%;

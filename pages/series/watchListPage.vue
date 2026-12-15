@@ -36,7 +36,7 @@ const handleItemAdded = () => {
     margin-bottom: 2rem;
     padding: 1.5rem;
     background-color: var(--background-secondary, #f9f9f9);
-    border-radius: 0.5rem;
+    border-radius: var(--border-radius);
   }
 }
 </style>

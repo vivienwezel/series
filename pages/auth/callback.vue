@@ -98,7 +98,7 @@ const goHome = () => {
 .status-message {
   text-align: center;
   padding: 2rem;
-  border-radius: 0.5rem;
+  border-radius: var(--border-radius);
   background-color: #f5f5f5;
   max-width: 30rem;
 }
@@ -137,7 +137,7 @@ button {
   background-color: #0066cc;
   color: white;
   border: none;
-  border-radius: 0.25rem;
+  border-radius: var(--border-radius);
   cursor: pointer;
   transition: background-color 0.2s;
 }

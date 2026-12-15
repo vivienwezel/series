@@ -25,8 +25,8 @@
         <h2>Search Results ({{ searchResults.results.length }})</h2>
         <ul class="tv-show-search__result-item-wrapper" role="list">
           <li v-for="result in paginatedResults"
-               :key="result.id"
-               class="tv-show-search__result-item">
+              :key="result.id"
+              class="tv-show-search__result-item">
             <img v-if="result.poster_path"
                  :alt="'Poster of ' + result.name"
                  :src="imageUrl + result.poster_path"
@@ -43,19 +43,23 @@
               </p>
             </div>
             <div class="tv-show-search__buttons" role="group" :aria-label="'Actions for ' + result.name">
-              <button :aria-label="'Add ' + result.name + ' to watchlist'" class="tv-show-search__add-to-watchlist" type="button"
+              <button :aria-label="'Add ' + result.name + ' to watchlist'" class="tv-show-search__add-to-watchlist"
+                      type="button"
                       @click="addToList(result.id, 'watchlist')">
                 <Icon aria-hidden="true" name="bookmark"></Icon>
               </button>
-              <button :aria-label="'Add ' + result.name + ' to in progress list'" class="tv-show-search__add-to-ongoing-list" type="button"
+              <button :aria-label="'Add ' + result.name + ' to in progress list'"
+                      class="tv-show-search__add-to-ongoing-list" type="button"
                       @click="addToList(result.id, 'inProgress')">
                 <Icon aria-hidden="true" name="play_circle"></Icon>
               </button>
-              <button :aria-label="'Add ' + result.name + ' to completed list'" class="tv-show-search__add-to-completed-list" type="button"
+              <button :aria-label="'Add ' + result.name + ' to completed list'"
+                      class="tv-show-search__add-to-completed-list" type="button"
                       @click="addToList(result.id, 'completed')">
                 <Icon aria-hidden="true" name="check_circle"></Icon>
               </button>
-              <button :aria-label="'Add ' + result.name + ' to dropped list'" class="tv-show-search__add-to-dropped-list" type="button"
+              <button :aria-label="'Add ' + result.name + ' to dropped list'"
+                      class="tv-show-search__add-to-dropped-list" type="button"
                       @click="addToList(result.id, 'dropped')">
                 <Icon aria-hidden="true" name="cancel"></Icon>
               </button>
@@ -63,7 +67,8 @@
           </li>
         </ul>
 
-        <div v-if="totalPages > 1" class="tv-show-search__pagination" role="navigation" aria-label="Search results pagination">
+        <div v-if="totalPages > 1" class="tv-show-search__pagination" role="navigation"
+             aria-label="Search results pagination">
           <button
               :disabled="currentPage === 1"
               class="tv-show-search__pagination-button"
@@ -252,7 +257,7 @@ export default defineComponent({
     }
 
     button {
-      border-radius: 0.5rem;
+      border-radius: var(--border-radius);
       border: none;
       cursor: pointer;
       font-size: 1rem;
@@ -274,7 +279,7 @@ export default defineComponent({
       display: flex;
       background: var(--button-secondary, #fff);
       border: 1px solid var(--grey, #ccc);
-      border-radius: .5rem;
+      border-radius: var(--border-radius);
       height: 3rem;
 
       :hover {
@@ -298,7 +303,7 @@ export default defineComponent({
     padding: 0.75rem 2.5rem 0.75rem 0.75rem;
     font-size: 1rem;
     border: 1px solid var(--border-color, #ccc);
-    border-radius: 0.5rem;
+    border-radius: var(--border-radius);
     outline: none;
     transition: border-color 0.2s;
 
@@ -356,7 +361,7 @@ export default defineComponent({
     padding: 0.5rem 1rem;
     background-color: var(--button-secondary, #ffd700);
     border: none;
-    border-radius: 0.5rem;
+    border-radius: var(--border-radius);
     color: var(--dark-blue, #1a1a2e);
     font-size: 0.875rem;
     font-weight: 600;
@@ -387,7 +392,7 @@ export default defineComponent({
     padding: 1rem;
     margin-bottom: 1rem;
     border: 1px solid var(--border-color, #e0e0e0);
-    border-radius: 0.5rem;
+    border-radius: var(--border-radius);
     transition: box-shadow 0.2s;
     list-style: none;
 
@@ -409,7 +414,7 @@ export default defineComponent({
     width: 4.375rem;
     height: 6.875rem;
     object-fit: cover;
-    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
     flex-shrink: 0;
     margin-right: 1rem;
   }
@@ -421,7 +426,7 @@ export default defineComponent({
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
     flex-shrink: 0;
     color: #999;
     font-size: 0.875rem;

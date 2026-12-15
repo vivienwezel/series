@@ -34,13 +34,13 @@ const activeSectionComponent = computed(() => {
 
 .series-header {
   display: flex;
-  margin: -.5rem;
+  margin: -.5rem -4rem;
 
   &__wrapper {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-around;
     padding: 0 4rem 0 4rem;
     margin: 0 auto;
     gap: 1rem;
@@ -71,7 +71,7 @@ const activeSectionComponent = computed(() => {
 
       &:focus-visible {
         outline: 2px solid var(--button-primary, #ffd700);
-        border-radius: 4px;
+        border-radius: var(--border-radius);
         color: var(--grey);
       }
 

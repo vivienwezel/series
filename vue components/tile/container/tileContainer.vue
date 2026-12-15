@@ -1,14 +1,26 @@
 <template>
   <div class="tile-container__sort">
-    <Icon name="grid" class="tile-container__switch-view-button"
-          @click="switchToGridMode()"></Icon>
-    <Icon name="tv" class="tile-container__switch-view-button"
-          @click="switchToListMode()"></Icon>
-    <Icon name="list" class="tile-container__switch-view-button"
+    <Icon name="list" class="tile-container__switch-view-button" :class="{'view-mode-active' : viewMode === 'short'}"
           @click="switchToShortMode()"></Icon>
+    <Icon name="grid" class="tile-container__switch-view-button" :class="{ 'view-mode-active': viewMode === 'card' }"
+          @click="switchToGridMode()"></Icon>
+    <Icon name="tv" class="tile-container__switch-view-button" :class="{'view-mode-active' : viewMode === 'list'}"
+          @click="switchToListMode()"></Icon>
     <Select :options="availableStatus" v-model="selectedStatus" id="select-status" name="status"></Select>
     <Select :options="availableGenres" v-model="selectedGenre" id="select-genre" name="genre"></Select>
   </div>
+
+  <section v-if="activeListType === 'completed' && (completedTotalRuntime && completedTotalRuntime > 0)"
+           id="total-runtime"
+           aria-labelledby="total-runtime-heading"
+           class="card-tile__summary"
+           role="region"
+           tabindex="0">
+    <h2 id="total-runtime-heading" class="card-tile__summary-heading">Total Runtime:</h2>
+    <p aria-live="polite">{{ formatRuntime(completedTotalRuntime) }} ({{ activeData?.total_results }} completed
+      shows)</p>
+  </section>
+
   <ListTile v-if="viewMode === 'list'"
             :active-data="filteredData"
             :active-list-type="activeListType"
@@ -115,7 +127,7 @@ interface ListData {
 }
 
 const emit = defineEmits(['item-added'])
-const viewMode = ref<'list' | 'card' | 'short'>('list')
+const viewMode = ref<'list' | 'card' | 'short'>('short')
 
 const props = defineProps({
   completed: {
@@ -347,7 +359,6 @@ async function moveShowToCompletedList(mediaId: string): Promise<void> {
     await removeItemFromList('watchList', mediaId);
   }
   await addToList('completed', mediaId);
-
 }
 
 async function moveShowToDroppedList(mediaId: string): Promise<void> {
@@ -365,16 +376,6 @@ async function moveShowToInProgressList(mediaId: string): Promise<void> {
   await removeItemFromList('completed', mediaId);
 }
 
-/**
- * Enrich a list of TV shows with additional details from v3
- * @param {Object} listData - The list of TV shows to enrich
- * @returns {Promise<Object>} A promise that resolves with the enriched list of TV shows
- *
- * Enriches each show with details from v3, and then fetches season details for each show.
- * The returned list will contain the original list items with two additional properties:
- * - `details`: The general details of the show from v3
- * - `seasonDetails`: An array of season details for the show from v3
- */
 async function enrichWithDetails(listData: ListData): Promise<ListData> {
   if (!listData || !listData.results) return listData;
 
@@ -609,7 +610,7 @@ defineExpose({
 
 .tile-container__sort-select {
   padding: 0.375rem 0.625rem;
-  border-radius: 0.375rem;
+  border-radius: var(--border-radius);
   background-color: var(--surface);
   color: var(--text-primary);
   border: 1px solid var(--border-moderate);
@@ -629,7 +630,11 @@ defineExpose({
 }
 
 .tile-container__switch-view-button {
-  font-size: 0.8125rem;
+  color: var(--dark-grey);
 }
-</style>
 
+.view-mode-active {
+  color: var(--black);
+}
+
+</style>

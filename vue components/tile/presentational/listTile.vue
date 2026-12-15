@@ -60,17 +60,6 @@ defineEmits(['page-change'])
           @page-change="$emit('page-change', $event)"
       />
     </div>
-    <!-- Summary header for completed list -->
-    <section v-if="activeListType === 'completed' && (completedTotalRuntime && completedTotalRuntime > 0)"
-             id="total-runtime"
-             aria-labelledby="total-runtime-heading"
-             class="list-tile__summary"
-             role="region"
-             tabindex="0">
-      <h2 id="total-runtime-heading" class="list-tile__summary-heading">Total Runtime:</h2>
-      <p aria-live="polite">{{ formatRuntime(completedTotalRuntime) }} ({{ activeData?.total_results }} completed
-        shows)</p>
-    </section>
 
     <!-- Main tile loop -->
     <div id="content-start" tabindex="-1"></div>
@@ -117,18 +106,19 @@ defineEmits(['page-change'])
 
       <!-- Action buttons section -->
       <!-- Simple remove button for watchlist and dropped -->
-      <button v-if="activeListType === 'watchList' || activeListType === 'dropped'"
+      <button v-if="activeListType === 'dropped'"
               :aria-label="'Remove ' + result.original_name + ' from ' + activeListType"
               class="list-tile__remove-button"
               @click="removeItemFromList(activeListType, result.id)">
         <Icon aria-hidden="true" class="list-tile__remove-button-icon" name="trash"></Icon>
       </button>
 
-      <!-- Extended action buttons for inProgress and completed -->
-      <div v-else-if="activeListType === 'inProgress' || activeListType === 'completed'"
-           :aria-label="'Actions for ' + result.name"
-           class="list-tile__action-buttons"
-           role="group">
+      <!-- Extended action buttons for inProgress, watchList and completed -->
+      <div
+          v-else-if="activeListType === 'inProgress' || activeListType === 'completed' || activeListType === 'watchList'"
+          :aria-label="'Actions for ' + result.name"
+          class="list-tile__action-buttons"
+          role="group">
         <div class="list-tile__remove-button-wrapper">
           <button :aria-label="'Remove ' + result.name + ' from ' + activeListType"
                   class="list-tile__remove-button"
@@ -138,7 +128,7 @@ defineEmits(['page-change'])
         </div>
         <div class="list-tile__move-buttons">
           <!-- InProgress: can move to completed or dropped -->
-          <template v-if="activeListType === 'inProgress'">
+          <template v-if="activeListType === 'inProgress' || activeListType === 'watchList'">
             <button :aria-label="'Move ' + result.name + ' to completed list'"
                     class="list-tile__move-to-completed"
                     @click="moveShowToCompletedList(result.id)">
@@ -194,8 +184,7 @@ defineEmits(['page-change'])
   height: 13rem;
   box-shadow: var(--tile-box-shadow);
   background-color: var(--tile-color);
-  border-radius: .5rem;
-  border: 1px solid var(--black);
+  border-radius: var(--border-radius);
   gap: 2rem;
   outline-offset: 2px;
 
@@ -213,7 +202,7 @@ defineEmits(['page-change'])
     height: max-content;
     box-shadow: var(--tile-box-shadow);
     background-color: var(--tile-color);
-    border-radius: .5rem;
+    border-radius: var(--border-radius);
     border: 1px solid var(--border-color);
     gap: 2rem;
     outline-offset: 2px;
@@ -284,7 +273,7 @@ defineEmits(['page-change'])
     padding: 1rem 1.5rem;
     background-color: var(--beige);
     color: var(--text-secondary);
-    border-radius: 0.5rem;
+    border-radius: var(--border-radius);
     font-size: 1.1rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     margin-bottom: 0.5rem;
@@ -336,7 +325,7 @@ defineEmits(['page-change'])
     height: 4rem;
     border: none;
     background: none;
-    border-radius: 0.25rem;
+    border-radius: var(--border-radius);
 
     &:focus-visible {
       outline: 2px solid var(--button-primary, #ffd700);
@@ -359,7 +348,7 @@ defineEmits(['page-change'])
       display: flex;
       background: var(--button-secondary, #fff);
       border: 1px solid var(--grey, #ccc);
-      border-radius: .5rem;
+      border-radius: var(--border-radius);
       height: 3rem;
 
       :hover {
@@ -395,7 +384,7 @@ defineEmits(['page-change'])
 
   &__img {
     height: 10rem;
-    border-radius: .5rem;
+    border-radius: var(--border-radius);
   }
 
   &__status {

@@ -76,7 +76,7 @@ const logout = () => {
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
   border: none;
-  border-radius: 0.25rem;
+  border-radius: var(--border-radius);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -103,7 +103,7 @@ const logout = () => {
   gap: 1rem;
   padding: 0.75rem 1rem;
   background-color: var(--success-light-green);
-  border-radius: 0.25rem;
+  border-radius: var(--border-radius);
 }
 
 .auth-status span {

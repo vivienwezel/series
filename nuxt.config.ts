@@ -31,9 +31,11 @@ export default defineNuxtConfig({
     runtimeConfig: {
         // API secrets loaded from environment variables (.env file)
         apiSecretReadOnly: '', // NUXT_API_SECRET_READ_ONLY
+        apiSecretFanart: '', // NUXT_API_SECRET_FANART
         public: {
             apiBaseV3: 'https://api.themoviedb.org/3',
             apiBase: 'https://api.themoviedb.org/4',
+            apiBaseFanart: 'https://webservice.fanart.tv/v3.2/tv',
             showIds: {
                 watchlist: 8565917,
                 completed: 8296909,

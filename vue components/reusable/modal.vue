@@ -1,5 +1,5 @@
 <script setup>
-import {defineEmits, defineProps, ref, watch, nextTick} from "vue";
+import {defineEmits, defineProps, nextTick, ref, watch} from "vue";
 
 const props = defineProps({
   isOpen: Boolean,
@@ -12,17 +12,17 @@ const dialogRef = ref(null)
 // Open/close dialog using native methods
 watch(() => props.isOpen, async (newVal) => {
   await nextTick() // Wait for DOM to be ready
-  
+
   if (!dialogRef.value) {
     return
   }
-  
+
   if (newVal && !dialogRef.value.open) {
     dialogRef.value.showModal()
   } else if (!newVal && dialogRef.value.open) {
     dialogRef.value.close()
   }
-}, { immediate: true })
+}, {immediate: true})
 
 // Handle native close event (e.g., Escape key or backdrop click)
 const handleClose = () => {
@@ -39,12 +39,12 @@ const handleBackdropClick = (event) => {
 </script>
 
 <template>
-  <dialog 
-    ref="dialogRef"
-    class="modal-dialog"
-    aria-labelledby="modal-header"
-    @close="handleClose"
-    @click="handleBackdropClick">
+  <dialog
+      ref="dialogRef"
+      class="modal-dialog"
+      aria-labelledby="modal-header"
+      @close="handleClose"
+      @click="handleBackdropClick">
     <div class="modal-content" @click.stop>
       <div id="modal-header" class="modal-header">
         <slot name="header">default header</slot>
@@ -54,7 +54,7 @@ const handleBackdropClick = (event) => {
       </div>
       <div class="modal-footer">
         <slot name="footer">
-          <button class="modal-close-btn" 
+          <button class="modal-close-btn"
                   type="button"
                   @click="handleClose">
             Close
@@ -72,7 +72,7 @@ const handleBackdropClick = (event) => {
   width: 90%;
   padding: 0;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--border-radius);
   background: transparent;
   box-shadow: none;
 }
@@ -104,7 +104,7 @@ const handleBackdropClick = (event) => {
   padding: 2rem;
   background-color: var(--grey, #2a2a2a);
   color: var(--text-secondary, #fff);
-  border-radius: 12px;
+  border-radius: var(--border-radius);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   max-height: 80vh;
   overflow-y: auto;
@@ -132,7 +132,7 @@ const handleBackdropClick = (event) => {
   background-color: var(--lighter-blue, #007bff);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--border-radius);
   cursor: pointer;
   font-size: 0.9rem;
   transition: background-color 0.2s ease;

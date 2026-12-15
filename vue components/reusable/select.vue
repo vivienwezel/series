@@ -55,7 +55,7 @@ const handleChange = (event: Event) => {
 .select {
   padding: 0.375rem 0.625rem;
   height: 2.5rem;
-  border-radius: 0.375rem;
+  border-radius: var(--border-radius);
   background-color: var(--grey);
   color: var(--text-secondary);
   border: 1px solid var(--dark-grey);
